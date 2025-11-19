@@ -17,20 +17,31 @@ export default function ActivityList({ activities, syncActivities }) {
       setDeleteWorkOutId(excerciseId);
     }
   };
+
+  const renderDeleteButton = (id) => (
+    <button
+      onClick={() => {
+        tryDeleteActivity(id);
+        console.log("delactivity.id", id);
+      }}
+    >
+      Delete
+    </button>
+  );
+
+  //
+
   return (
     <ul>
       {activities.map((activity) => (
         // console.log("activity.id", activity.id),
         <li key={activity.id}>
           {activity.name}
-          <button
-            onClick={() => {
-              tryDeleteActivity(activity.id);
-              console.log("delactivity.id", activity.id);
-            }}
-          >
-            Delete
-          </button>
+          {!token ? (
+            <p role="alert">{deleteError}</p>
+          ) : (
+            renderDeleteButton(activity.id)
+          )}
           {activity.id === deleteWorkOutId && deleteError ? (
             <p role="alert">{deleteError}</p>
           ) : null}
