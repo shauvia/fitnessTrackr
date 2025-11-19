@@ -35,3 +35,21 @@ export async function createActivity(token, activity) {
     throw Error(result.message);
   }
 }
+
+export async function deleteActivityAPI(userToken, activityId) {
+  if (!userToken) {
+    throw Error("You must be signed in to delete an activity.");
+  }
+  const response = await fetch(API + "/activities" + "/" + activityId, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + userToken,
+    },
+  });
+
+  if (!response.ok) {
+    const result = await response.json();
+    throw Error(result.message);
+  }
+}
